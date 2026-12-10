@@ -3,7 +3,6 @@
 {
   imports = [ 
   	./hardware-configuration.nix
-	inputs.spicetify-nix.nixosModules.default
 	inputs.silentSDDM.nixosModules.default
 	];
 
@@ -137,27 +136,23 @@ services.blueman.enable = true;
     enable = true;
     remotePlay.openFirewall = true;
     dedicatedServer.openFirewall = true;
+    extraCompatPackages = [ pkgs.proton-ge-bin];
     };
-  programs.spicetify = let
-  	spicePkgs = inputs.spicetify-nix.legacyPackages.${pkgs.stdenv.hostPlatform.system};
-	in {
-  		enable = true;
-		theme = spicePkgs.themes.text;
-		colorScheme = "Dracula";
-		enabledExtensions = with spicePkgs.extensions; [
-			adblock
-			hidePodcasts
-			shuffle
-			volumePercentage
-		];
-	};
   programs.silentSDDM = {
   	enable = true;
 	theme = "rei";
 	};
 
-  programs.localsend.enable = true;
-  programs.localsend.openFirewall = true;
+  programs.localsend = {
+  	enable = true;
+	openFirewall = true;
+	
+	package = pkgs.localsend.overrideAttrs (old: {
+		buildInputs = (old.buildInputs or []) ++ [
+		pkgs.zlib
+		];
+		});
+	};
 
     # Extra Services
     services.flatpak.enable = true;
@@ -189,6 +184,7 @@ services.blueman.enable = true;
     gnumake
     cmake
     ninja
+    exercism
     git
     picocom
     cppcheck
@@ -203,7 +199,6 @@ services.blueman.enable = true;
     flameshot
     grim
     steam
-    localsend
     vesktop
     obs-studio
     kicad

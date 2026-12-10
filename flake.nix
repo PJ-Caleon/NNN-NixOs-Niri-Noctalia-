@@ -13,12 +13,6 @@
     # "cachix" branch = latest commit that already has prebuilt binaries
     noctalia.url = "github:noctalia-dev/noctalia/cachix";
 
-    # Spicetify 
-    spicetify-nix = {
-    	url = "github:Gerg-L/spicetify-nix";
-	inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     # Sddm
     silentSDDM = {
     	url = "github:uiriansan/SilentSDDM";
@@ -26,7 +20,7 @@
   	};
   };
 
-  outputs = { self, nixpkgs, spicetify-nix, ... }@inputs: {
+  outputs = { self, nixpkgs, ... }@inputs: {
     nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
       specialArgs = { inherit inputs; };
       modules = [ 
