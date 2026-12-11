@@ -219,7 +219,7 @@ services.blueman.enable = true;
   
   # SDDM and LockScreen Face 
   security.pam.services.rei-lock = {};
-  environment.etc."sddm-faces/exfemboy.face.icon".source = ./face.png;
+  environment.etc."sddm-faces/exfemboy.face.icon".source = ./face.jpg;
   services.displayManager.sddm.settings.Theme.FacesDir = "/etc/sddm-faces";
 
   # ST-Link and OpenOCD Udev rules
